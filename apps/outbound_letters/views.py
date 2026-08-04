@@ -9,6 +9,7 @@ from django.views.generic import (
     DetailView,
     ListView,
     UpdateView,
+    View,
 )
 
 from apps.common.mixins import AdminMixin, PrezidenteMixin, SekretariaduMixin
@@ -116,12 +117,10 @@ class OutboundLetterReviewView(PrezidenteMixin, LoginRequiredMixin, UpdateView):
         )
 
 
-class OutboundLetterDispatchView(AdminMixin, LoginRequiredMixin, UpdateView):
-    model = OutboundLetter
-    fields = []
+class OutboundLetterDispatchView(AdminMixin, LoginRequiredMixin, View):
 
     def post(self, request, *args, **kwargs):
-        self.object = self.get_object()
+        self.object = OutboundLetter.objects.get(pk=kwargs["pk"])
         self.object.status = OutboundLetter.Status.DISPATCHED
         self.object.save()
 

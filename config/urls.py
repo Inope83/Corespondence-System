@@ -24,9 +24,9 @@ from django.views.generic import RedirectView
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("apps.accounts.urls")),
+    path("", RedirectView.as_view(url="/dashboard/", permanent=True), name="home"),
     path("dashboard/", include("apps.monitoring.urls")),
     path("outbound/", include("apps.outbound_letters.urls")),
-    path("", RedirectView.as_view(url="/dashboard/", permanent=True)),
 ]
 
 if settings.DEBUG:
